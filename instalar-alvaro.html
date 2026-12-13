@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" sizes="512x512" href="app-512.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <script>
-  // Página de instalación: no salta nunca al formulario, para que Chrome use este icono.
+  // Página de instalación: no lleva nunca al formulario, para que Chrome use este icono.
   if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(function () {}); }
 </script>
 <style>
@@ -19,9 +19,9 @@
   img{width:140px;height:140px;border-radius:24px}
   h1{color:#FFC800;font-size:26px;margin:20px 0 4px}
   p{color:#ccc;line-height:1.5}
-  a.boton{display:block;margin:24px 0;padding:16px;border-radius:12px;background:#FFC800;color:#111;font-weight:700;font-size:18px;text-decoration:none}
-  .pasos{background:#1d1d1d;border-radius:12px;padding:16px 20px;text-align:left;font-size:15px}
+  .pasos{background:#1d1d1d;border-radius:12px;padding:16px 20px;text-align:left;font-size:15px;margin-top:20px}
   .pasos b{color:#FFC800}
+  .aviso{color:#FFC800;font-weight:700}
 </style>
 </head>
 <body>
@@ -30,12 +30,12 @@
   <h1>Derivaciones Construcción</h1>
   <p>Formulario de Álvaro López</p>
   <div class="pasos">
-    <p><b>Instálalo como una app desde esta página:</b></p>
-    <p><b>Móvil o tablet:</b> en Chrome, pulsa el menú ⋮ y elige «Instalar aplicación» o «Añadir a pantalla de inicio».</p>
+    <p class="aviso">Haz esto desde esta misma página:</p>
+    <p><b>Móvil o tablet:</b> en Chrome, pulsa el menú ⋮ (arriba a la derecha) y elige «Instalar aplicación» o «Añadir a pantalla de inicio».</p>
     <p><b>Ordenador:</b> en Chrome, pulsa el menú ⋮ y elige «Enviar, guardar y compartir» y después «Instalar página como aplicación».</p>
-    <p>A partir de ahí, el icono abrirá directamente el formulario.</p>
+    <p>Si no ves el menú ⋮ de Chrome, la página se ha abierto dentro de otra app (WhatsApp, Gmail...). Busca la opción «Abrir en Chrome» y repite el paso.</p>
+    <p>Después, el icono abrirá directamente el formulario.</p>
   </div>
-  <a class="boton" href="https://docs.google.com/forms/d/e/1FAIpQLSew9erXWzTBsijwKdInc7Vg-sS2OT4GBk0Ppl_Hfbi_WYhIdQ/viewform?usp=pp_url&entry.2115812419=%C3%81lvaro_L%C3%B3pez&entry.1931809530=%C3%81lvaro_L%C3%B3pez">Abrir formulario ahora</a>
 </main>
 </body>
 </html>
