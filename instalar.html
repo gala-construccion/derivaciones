@@ -32,9 +32,9 @@
   <p id="hecho" class="ok oculto">¡Instalada! Ya tienes el icono «Derivaciones». Ábrelo desde ahí.</p>
 
   <div id="manual" class="pasos">
-    <p><b>Para instalarla:</b></p>
+    <p id="intro"><b>Para instalarla:</b></p>
     <p><b>Móvil o tablet:</b> en Chrome, pulsa el menú ⋮ (arriba a la derecha) y elige «Instalar aplicación» o «Añadir a pantalla de inicio».</p>
-    <p><b>Ordenador:</b> en Chrome, pulsa el menú ⋮ y elige «Enviar, guardar y compartir» y después «Instalar página como aplicación».</p>
+    <p><b>Ordenador:</b> en Chrome, pulsa el icono de instalar que aparece a la derecha de la barra de direcciones, o el menú ⋮ y «Enviar, guardar y compartir» y después «Instalar página como aplicación».</p>
     <p>Si no ves el menú ⋮ de Chrome, la página se ha abierto dentro de otra app (WhatsApp, Gmail...). Busca «Abrir en Chrome».</p>
   </div>
 </main>
@@ -42,20 +42,33 @@
   if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(function () {}); }
   var aviso = null;
   var boton = document.getElementById('instalar');
+  var manual = document.getElementById('manual');
+  function verManual(texto) {
+    boton.classList.add('oculto');
+    if (texto) document.getElementById('intro').innerHTML = '<b>' + texto + '</b>';
+    manual.classList.remove('oculto');
+  }
   window.addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault();
     aviso = e;
     boton.classList.remove('oculto');
-    document.getElementById('manual').classList.add('oculto');
+    manual.classList.add('oculto');
   });
   boton.addEventListener('click', function () {
-    if (!aviso) return;
-    aviso.prompt();
-    aviso.userChoice.then(function () { aviso = null; });
+    if (!aviso) { verManual('Instálala desde el menú de Chrome:'); return; }
+    var a = aviso; aviso = null;
+    try {
+      a.prompt();
+      a.userChoice.then(function (r) {
+        if (r.outcome !== 'accepted') verManual('No se ha instalado. Prueba desde el menú de Chrome:');
+      }).catch(function () { verManual('Instálala desde el menú de Chrome:'); });
+    } catch (err) { verManual('Instálala desde el menú de Chrome:'); }
+    // Si Chrome no muestra su ventana, a los 4 segundos se enseñan los pasos
+    setTimeout(function () { if (document.getElementById('hecho').classList.contains('oculto')) verManual('Si no te ha salido la ventana de Chrome, hazlo así:'); }, 4000);
   });
   window.addEventListener('appinstalled', function () {
     boton.classList.add('oculto');
-    document.getElementById('manual').classList.add('oculto');
+    manual.classList.add('oculto');
     document.getElementById('hecho').classList.remove('oculto');
   });
 </script>
