@@ -9,19 +9,18 @@
 <link rel="icon" type="image/png" sizes="192x192" href="app-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="app-512.png">
 <link rel="apple-touch-icon" href="icon-180.png">
-<script>
-  // Página de instalación: no lleva nunca al formulario, para que Chrome use este icono.
-  if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(function () {}); }
-</script>
 <style>
   body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#000;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
   main{max-width:420px;padding:32px 24px;text-align:center}
   img{width:140px;height:140px;border-radius:24px}
   h1{color:#FFC800;font-size:26px;margin:20px 0 4px}
   p{color:#ccc;line-height:1.5}
+  button.boton{display:block;width:100%;margin:24px 0 8px;padding:18px;border:0;border-radius:12px;background:#FFC800;color:#111;font-weight:700;font-size:20px;cursor:pointer}
   .pasos{background:#1d1d1d;border-radius:12px;padding:16px 20px;text-align:left;font-size:15px;margin-top:20px}
   .pasos b{color:#FFC800}
-  .aviso{color:#FFC800;font-weight:700}
+  .oculto{display:none}
+  a.secundario{display:inline-block;margin-top:28px;color:#aaa;font-size:15px}
+  .ok{color:#7CFC8A;font-weight:700}
 </style>
 </head>
 <body>
@@ -29,13 +28,39 @@
   <img src="app-512.png" alt="">
   <h1>Derivaciones Construcción</h1>
   <p>Formulario de Francisco Iraola</p>
-  <div class="pasos">
-    <p class="aviso">Haz esto desde esta misma página:</p>
+
+  <button id="instalar" class="boton oculto">Instalar app</button>
+  <p id="hecho" class="ok oculto">¡Instalada! Ya tienes el icono «Derivaciones». Ábrelo desde ahí.</p>
+
+  <div id="manual" class="pasos">
+    <p><b>Para instalarla:</b></p>
     <p><b>Móvil o tablet:</b> en Chrome, pulsa el menú ⋮ (arriba a la derecha) y elige «Instalar aplicación» o «Añadir a pantalla de inicio».</p>
     <p><b>Ordenador:</b> en Chrome, pulsa el menú ⋮ y elige «Enviar, guardar y compartir» y después «Instalar página como aplicación».</p>
-    <p>Si no ves el menú ⋮ de Chrome, la página se ha abierto dentro de otra app (WhatsApp, Gmail...). Busca la opción «Abrir en Chrome» y repite el paso.</p>
-    <p>Después, el icono abrirá directamente el formulario.</p>
+    <p>Si no ves el menú ⋮ de Chrome, la página se ha abierto dentro de otra app (WhatsApp, Gmail...). Busca «Abrir en Chrome».</p>
   </div>
+
+  <a class="secundario" href="https://docs.google.com/forms/d/e/1FAIpQLSew9erXWzTBsijwKdInc7Vg-sS2OT4GBk0Ppl_Hfbi_WYhIdQ/viewform?usp=pp_url&entry.2115812419=comercial_GALA_Francisco%20Iraola&entry.1931809530=comercial_GALA_Francisco%20Iraola">Abrir el formulario sin instalar</a>
 </main>
+<script>
+  if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(function () {}); }
+  var aviso = null;
+  var boton = document.getElementById('instalar');
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    aviso = e;
+    boton.classList.remove('oculto');
+    document.getElementById('manual').classList.add('oculto');
+  });
+  boton.addEventListener('click', function () {
+    if (!aviso) return;
+    aviso.prompt();
+    aviso.userChoice.then(function () { aviso = null; });
+  });
+  window.addEventListener('appinstalled', function () {
+    boton.classList.add('oculto');
+    document.getElementById('manual').classList.add('oculto');
+    document.getElementById('hecho').classList.remove('oculto');
+  });
+</script>
 </body>
 </html>
