@@ -9,14 +9,15 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <script>
-  // La primera vez se enseña la página con las instrucciones; después se abre directamente el formulario.
-  // Para volver a ver esta página: añadir ?instalar al final del enlace.
+  // Sin "?instalar": va siempre directamente al formulario (es lo que abre el icono).
+  // Con "?instalar": enseña las instrucciones y quita "?instalar" de la dirección,
+  // para que el icono que se cree desde aquí apunte al enlace normal.
   var FORM = "https://docs.google.com/forms/d/e/1FAIpQLSew9erXWzTBsijwKdInc7Vg-sS2OT4GBk0Ppl_Hfbi_WYhIdQ/viewform?usp=pp_url&entry.2115812419=comercial_GALA_Francisco%20Iraola&entry.1931809530=comercial_GALA_Francisco%20Iraola";
-  var q = location.search;
-  var visto = false;
-  try { visto = localStorage.getItem("derivacionesVisto") === "1"; localStorage.setItem("derivacionesVisto", "1"); } catch (e) {}
-  var standalone = window.matchMedia && window.matchMedia("(display-mode: standalone)").matches;
-  if (q.indexOf("instalar") < 0 && (visto || standalone || q.indexOf("abrir") >= 0)) location.replace(FORM);
+  if (location.search.indexOf("instalar") >= 0) {
+    try { history.replaceState(null, "", location.pathname); } catch (e) {}
+  } else {
+    location.replace(FORM);
+  }
 </script>
 <style>
   body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#000;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -35,10 +36,10 @@
   <h1>Derivaciones Construcción</h1>
   <p>Formulario de Francisco Iraola</p>
   <div class="pasos">
-    <p><b>Antes de nada, guárdalo como una app:</b></p>
+    <p><b>Guárdalo como una app:</b></p>
     <p><b>Móvil o tablet:</b> en Chrome, pulsa el menú ⋮ y elige «Añadir a pantalla de inicio» o «Instalar aplicación».</p>
     <p><b>Ordenador:</b> en Chrome, pulsa el menú ⋮ y elige «Enviar, guardar y compartir» y después «Crear acceso directo» o «Instalar página como aplicación».</p>
-    <p>Esta página solo sale la primera vez. A partir de ahora, el icono abrirá directamente el formulario.</p>
+    <p>A partir de ahí, el icono abrirá directamente el formulario.</p>
   </div>
   <a class="boton" href="https://docs.google.com/forms/d/e/1FAIpQLSew9erXWzTBsijwKdInc7Vg-sS2OT4GBk0Ppl_Hfbi_WYhIdQ/viewform?usp=pp_url&entry.2115812419=comercial_GALA_Francisco%20Iraola&entry.1931809530=comercial_GALA_Francisco%20Iraola">Abrir formulario</a>
 </main>
